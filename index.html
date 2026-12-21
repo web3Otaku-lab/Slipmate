@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SLIPMATE — text to SportyBet booking code</title>
+<meta name="description" content="Paste your games as plain text and get a real SportyBet booking code in seconds. No login, no stakes, no money." />
+<meta property="og:title" content="SLIPMATE — text to SportyBet booking code" />
+<meta property="og:description" content="Paste your games as plain text, get a real SportyBet booking code in seconds." />
+<meta property="og:type" content="website" />
+<style>
+  :root {
+    --bg: #0b0d12; --soft: #12151d; --card: #161a24; --hover: #1c2130;
+    --border: #262c3d; --text: #eef1f7; --muted: #8b93a7;
+    --accent: #a78bfa; --accent2: #7c5cff; --accent-ink: #12101f;
+    --green: #3ddc97; --amber: #ffb454; --red: #ff5c7a;
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font-family: inherit; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 60px; }
+
+  header { position: sticky; top: 0; z-index: 40; background: rgba(11,13,18,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .hd { max-width: 560px; margin: 0 auto; padding: 13px 16px; display: flex; align-items: center; gap: 10px; }
+  .gem { width: 20px; height: 20px; transform: rotate(45deg); background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 5px; box-shadow: 0 0 16px rgba(167,139,250,.5); }
+  .logo { font-weight: 800; letter-spacing: 2.5px; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  .tag { margin-left: auto; font-size: 11px; color: var(--muted); text-align: right; line-height: 1.3; }
+
+  .hero { padding: 26px 0 6px; }
+  .hero h1 { font-size: clamp(24px, 6vw, 32px); font-weight: 800; letter-spacing: -.8px; line-height: 1.15; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), #6ee7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-top: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  label.f { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+  textarea { width: 100%; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 12px; font-size: 15.5px; resize: vertical; min-height: 130px; outline: none; }
+  textarea:focus { border-color: var(--accent2); }
+  select { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 11px 12px; font-size: 14.5px; outline: none; }
+  .btn { border: none; border-radius: 10px; font-weight: 800; letter-spacing: .4px; transition: transform .1s, box-shadow .15s, opacity .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn-main { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--accent-ink); padding: 14px; font-size: 15.5px; width: 100%; margin-top: 12px; }
+  .btn-main:hover { box-shadow: 0 4px 24px rgba(124,92,255,.4); }
+  .btn-main:disabled { opacity: .55; cursor: wait; box-shadow: none; }
+  .btn-ghost { background: var(--soft); color: var(--muted); border: 1px solid var(--border); padding: 9px 14px; font-size: 13.5px; }
+  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+  .example { font-size: 13px; color: var(--accent); background: none; border: none; padding: 8px 0 0; cursor: pointer; font-weight: 600; }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .hint b { color: var(--amber); font-weight: 600; }
+
+  .banner { background: rgba(255,180,84,.1); border: 1px solid rgba(255,180,84,.4); color: var(--amber); border-radius: 10px; padding: 11px 13px; font-size: 13.5px; margin-top: 12px; display: none; }
+  .banner.err { background: rgba(255,92,122,.1); border-color: rgba(255,92,122,.4); color: var(--red); }
+
+  .sliphead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .sliphead h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent); }
+  .combined { text-align: right; }
+  .combined b { font-size: 26px; font-weight: 800; display: block; line-height: 1; }
+  .combined small { color: var(--muted); font-size: 11px; }
+  .matchbar { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .matchbar.ok { color: var(--green); }
+
+  .leg { background: var(--soft); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; margin-top: 9px; animation: rise .25s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+  .leg .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
+  .leg .teams { font-weight: 700; font-size: 14.5px; margin-top: 3px; }
+  .leg .pickrow { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; gap: 8px; }
+  .pick { background: rgba(167,139,250,.14); border: 1px solid rgba(167,139,250,.4); color: var(--accent); font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .odd { font-weight: 800; font-size: 15px; color: var(--text); }
+  .odd s { color: var(--muted); font-weight: 600; font-size: 12px; margin-right: 5px; }
+  .leg.bad { border-color: rgba(255,92,122,.35); }
+  .leg.bad .teams { color: var(--red); font-weight: 600; font-size: 13.5px; }
+  .leg.man { border-style: dashed; }
+
+  .stake { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--border); }
+  .stake input { flex: 1; background: var(--soft); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 10px 12px; font-size: 15px; outline: none; }
+  .payout { font-size: 13px; color: var(--muted); text-align: right; }
+  .payout b { display: block; font-size: 17px; color: var(--green); }
+
+  .code-card { display: none; text-align: center; }
+  .code-card h2 { font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--green); }
+  .code { font-size: clamp(34px, 9vw, 46px); font-weight: 800; letter-spacing: 6px; margin: 12px 0 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .expiry { font-size: 12.5px; color: var(--muted); }
+  .code-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .code-actions .btn { flex: 1; padding: 13px; font-size: 14.5px; text-decoration: none; text-align: center; }
+  .btn-open { background: linear-gradient(135deg, var(--green), #22b573); color: #08130d; }
+  .btn-copy { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+  .safety { font-size: 11.5px; color: var(--muted); margin-top: 12px; line-height: 1.45; }
+
+  #history:empty { display: none; }
+  .hlist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .hchip { background: var(--soft); border: 1px solid var(--border); color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+  .hchip:hover { color: var(--text); border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); margin-top: 34px; padding-top: 18px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  footer b { color: var(--accent); letter-spacing: 1.5px; }
+
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--accent); color: var(--accent-ink); padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 14px; opacity: 0; pointer-events: none; transition: all .3s cubic-bezier(.2,.9,.3,1.4); z-index: 99; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.error { background: var(--red); color: #fff; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="gem"></div>
+    <div class="logo">SLIP<span>MATE</span></div>
+    <div class="tag">text → booking code<br />no login · no stakes</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Paste your games.<br /><em>Get a booking code.</em></h1>
+    <p>Write matches any way you like — we trim it into a clean slip and load it onto SportyBet for you.</p>
+  </section>
+
+  <!-- ===== composer ===== -->
+  <div class="card">
+    <label class="f" for="text">YOUR GAMES (ONE PER LINE IS EASIEST)</label>
+    <textarea id="text" placeholder="Aston Villa win&#10;Aston Villa vs Leeds over 2.5&#10;Leeds win or draw @1.40"></textarea>
+    <div class="row" style="margin-top:10px">
+      <div>
+        <label class="f" for="region">COUNTRY</label>
+        <select id="region">
+          <option value="ng">🇳🇬 Nigeria</option>
+          <option value="gh">🇬🇭 Ghana</option>
+          <option value="ke">🇰🇪 Kenya</option>
+          <option value="tz">🇹🇿 Tanzania</option>
+          <option value="ug">🇺🇬 Uganda</option>
+          <option value="zm">🇿🇲 Zambia</option>
+        </select>
+      </div>
+      <div style="flex:1"></div>
+    </div>
+    <button class="btn btn-main" id="buildBtn">BUILD MY SLIP →</button>
+    <button class="example" id="exampleBtn">✦ Try with a real example</button>
+    <div class="hint">Supports <b>team wins</b>, <b>over/under</b>, <b>double chance (1X, X2, 12)</b>, <b>draw</b> &amp; <b>draw-no-bet</b>. Add <b>@odds</b> if you like — we show live odds anyway.</div>
+    <div class="banner" id="banner"></div>
+  </div>
+
+  <!-- ===== slip ===== -->
+  <div class="card hidden" id="slipCard">
+    <div class="sliphead">
+      <div>
+        <h2>Your slip</h2>
+        <div class="matchbar" id="matchbar"></div>
+      </div>
+      <div class="combined">
+        <b id="combined">—</b>
+        <small>COMBINED ODDS</small>
+      </div>
+    </div>
+    <div id="legs"></div>
+
+    <div class="stake" id="stakeRow">
+      <input id="stake" type="number" inputmode="decimal" min="0" placeholder="Stake (₦)" />
+      <div class="payout">POTENTIAL WIN<b id="payout">—</b></div>
+    </div>
+
+    <button class="btn btn-main" id="bookBtn">🎫 GET BOOKING CODE</button>
+    <div class="hint" id="bookHint" style="text-align:center"></div>
+  </div>
+
+  <!-- ===== booking code ===== -->
+  <div class="card code-card" id="codeCard">
+    <h2>Booking code ready ✅</h2>
+    <div class="code" id="codeVal">—</div>
+    <div class="expiry" id="expiry"></div>
+    <div class="code-actions">
+      <button class="btn btn-copy" id="copyBtn">COPY</button>
+      <a class="btn btn-open" id="openBtn" href="#" target="_blank" rel="noopener">OPEN IN SPORTYBET ↗</a>
+    </div>
+    <div class="safety">The code only <b>saves your slip</b> — SportyBet opens it pre-loaded. You choose the stake and confirm the bet yourself, on your own account. We never see your login or money.</div>
+  </div>
+
+  <!-- ===== history ===== -->
+  <div class="card" id="historyCard" style="display:none">
+    <label class="f">RECENT CODES (ON THIS PHONE)</label>
+    <div class="hlist" id="history"></div>
+  </div>
+
+  <footer>
+    <b>SLIPMATE</b><br />
+    Independent tool — not affiliated with, endorsed by, or connected to SportyBet. We never place bets, hold funds, or ask for accounts. Odds shown are indicative and may move before you book. 18+ only. Gamble responsibly.
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+
+let currentSlip = null;
+let lastCode = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function toast(msg, isErr) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.toggle('error', !!isErr);
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function banner(msg, isErr) {
+  const b = $('#banner');
+  if (!msg) { b.style.display = 'none'; return; }
+  b.textContent = msg;
+  b.classList.toggle('err', !!isErr);
+  b.style.display = 'block';
+}
+function fmtKickoff(ts) {
+  try {
+    return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch { return ''; }
+}
+
+// ---------- build slip ----------
+$('#buildBtn').addEventListener('click', async () => {
+  const text = $('#text').value.trim();
+  if (!text) { toast('Paste your games first', true); return; }
+  const btn = $('#buildBtn');
+  btn.disabled = true; btn.textContent = 'READING FIXTURES…';
+  banner('');
+  try {
+    const res = await fetch('/api/parse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, region: $('#region').value }),
+    });
+    const slip = await res.json();
+    if (!res.ok) throw new Error(slip.error || 'Something went wrong.');
+    currentSlip = slip;
+    renderSlip(slip);
+    if (slip.upstreamError) banner('⚠ ' + slip.upstreamError + ' Your text was still trimmed — you can add these picks manually on SportyBet.');
+    else if (!slip.legs.some(l => l.status === 'resolved')) banner('Nothing matched yet — check team spellings or try the example.', true);
+    $('#slipCard').classList.remove('hidden');
+    $('#codeCard').style.display = 'none';
+    $('#slipCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    banner(e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = 'BUILD MY SLIP →';
+  }
+});
+
+function renderSlip(slip) {
+  const resolved = slip.legs.filter(l => l.status === 'resolved');
+  $('#matchbar').textContent = slip.manual
+    ? 'Manual mode — live data unavailable'
+    : `${resolved.length} of ${slip.totalCount} pick${slip.totalCount === 1 ? '' : 's'} matched`;
+  $('#matchbar').classList.toggle('ok', !slip.manual && resolved.length > 0 && resolved.length === slip.totalCount);
+  $('#combined').textContent = slip.combinedOdds ? slip.combinedOdds.toFixed(2) : '—';
+
+  $('#legs').innerHTML = slip.legs.map((l, i) => {
+    const delay = `style="animation-delay:${i * 40}ms"`;
+    if (l.status === 'resolved') {
+      const kick = l.kickoff ? `<span>${esc(fmtKickoff(l.kickoff))}</span>` : '';
+      const tour = l.tournament ? `<span>${esc(l.tournament)}</span>` : '';
+      const od = l.odds ? `<span class="odd">${l.displayOdds ? `<s>${l.displayOdds.toFixed(2)}</s>` : ''}${l.odds.toFixed(2)}</span>` : '<span class="odd">—</span>';
+      return `<div class="leg" ${delay}>
+        <div class="meta">${tour}${kick}</div>
+        <div class="teams">${esc(l.home)} vs ${esc(l.away)}</div>
+        <div class="pickrow"><span class="pick">${esc(l.pickLabel)}</span>${od}</div>
+      </div>`;
+    }
+    if (l.status === 'manual') {
+      return `<div class="leg man" ${delay}>
+        <div class="meta">manual entry</div>
+        <div class="teams">${esc(l.raw)}</div>
+        <div class="pickrow"><span class="pick">${esc(l.pickLabel || '—')}</span><span class="odd">—</span></div>
+      </div>`;
+    }
+    return `<div class="leg bad" ${delay}>
+      <div class="teams">✕ ${esc(l.reason || l.raw)}</div>
+      <div class="meta" style="margin-top:4px">your text: “${esc(l.raw)}”</div>
+    </div>`;
+  }).join('');
+
+  updatePayout();
+}
+
+// ---------- stake payout ----------
+function updatePayout() {
+  const stake = parseFloat($('#stake').value);
+  const odds = currentSlip && currentSlip.combinedOdds;
+  $('#payout').textContent = stake > 0 && odds ? (stake * odds).toLocaleString(undefined, { maximumFractionDigits: 0 }) : '—';
+}
+$('#stake').addEventListener('input', updatePayout);
+
+// ---------- booking ----------
+$('#bookBtn').addEventListener('click', async () => {
+  if (!currentSlip) return;
+  const selections = currentSlip.legs
+    .filter(l => l.status === 'resolved')
+    .map(l => ({ eventId: l.eventId, marketId: l.marketId, outcomeId: l.outcomeId, specifier: l.specifier || undefined }));
+  if (!selections.length) { toast('No matched picks to book', true); return; }
+
+  const btn = $('#bookBtn');
+  btn.disabled = true; btn.textContent = 'BOOKING…';
+  try {
+    const res = await fetch('/api/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ selections, region: $('#region').value }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Booking failed.');
+    showCode(data, selections.length);
+  } catch (e) {
+    toast(e.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = '🎫 GET BOOKING CODE';
+  }
+});
+
+function showCode(data, nLegs) {
+  lastCode = data;
+  $('#codeVal').textContent = data.shareCode;
+  const dl = data.deadline ? new Date(data.deadline) : null;
+  $('#expiry').textContent = dl
+    ? `expires ${dl.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${nLegs} pick${nLegs === 1 ? '' : 's'} · code loads on any device`
+    : `${nLegs} pick${nLegs === 1 ? '' : 's'}`;
+  $('#openBtn').href = data.shareURL || `https://www.sportybet.com/${$('#region').value}/?shareCode=${data.shareCode}`;
+  $('#codeCard').style.display = 'block';
+  saveHistory(data);
+  $('#codeCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  toast('Booking code ready! 🎉');
+}
+
+$('#copyBtn').addEventListener('click', async () => {
+  if (!lastCode) return;
+  try {
+    await navigator.clipboard.writeText(lastCode.shareCode);
+    toast('Copied: ' + lastCode.shareCode);
+  } catch {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = lastCode.shareCode;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('Copied: ' + lastCode.shareCode);
+  }
+});
+
+// ---------- history ----------
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem('slipmate_history') || '[]'); } catch { return []; }
+}
+function saveHistory(data) {
+  try {
+    const h = loadHistory().filter(x => x.code !== data.shareCode);
+    h.unshift({ code: data.shareCode, url: data.shareURL, ts: Date.now() });
+    localStorage.setItem('slipmate_history', JSON.stringify(h.slice(0, 6)));
+    renderHistory();
+  } catch {}
+}
+function renderHistory() {
+  const h = loadHistory();
+  $('#historyCard').style.display = h.length ? 'block' : 'none';
+  $('#history').innerHTML = h.map(x =>
+    `<a class="hchip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.code)}</a>`
+  ).join('');
+}
+
+// ---------- example ----------
+$('#exampleBtn').addEventListener('click', () => {
+  $('#text').value = 'Aston Villa win\nAston Villa vs Leeds over 2.5\nLeeds win or draw @1.40';
+  $('#text').focus();
+});
+
+renderHistory();
+</script>
+</body>
+</html>
